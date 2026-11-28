@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://shapes/hull.gd" id="1_hull"]
+[ext_resource type="PackedScene" path="res://main.tscn" id="2_main"]
+
+[node name="Hull" type="Node3D"]
+script = ExtResource("1_hull")
+
+[node name="Main" parent="." instance=ExtResource("2_main")]

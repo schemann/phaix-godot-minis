@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tuning.gd" id="1_tuning"]
+[ext_resource type="PackedScene" path="res://models/tower-square-arch.glb" id="2_tower"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.2, 0.42, 0.78, 1)
+sky_horizon_color = Color(0.8, 0.84, 0.88, 1)
+ground_horizon_color = Color(0.8, 0.84, 0.88, 1)
+ground_bottom_color = Color(0.42, 0.5, 0.36, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 1.2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.8, 0.84, 0.88, 1)
+fog_density = 0.003
+fog_sky_affect = 0.0
+
+[sub_resource type="BoxMesh" id="ground_mesh"]
+size = Vector3(300, 0.4, 300)
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.37, 0.57, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="ground_shape"]
+size = Vector3(300, 0.4, 300)
+
+[sub_resource type="PhysicsMaterial" id="ball_physics"]
+friction = 0.6
+bounce = 0.0
+
+[sub_resource type="SphereMesh" id="ball_mesh"]
+radius = 0.25
+height = 0.5
+radial_segments = 48
+rings = 24
+
+[sub_resource type="StandardMaterial3D" id="ball_paint"]
+albedo_color = Color(0.12, 0.35, 0.95, 1)
+roughness = 0.35
+
+[sub_resource type="SphereShape3D" id="ball_shape"]
+radius = 0.25
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_tuning")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8437, -0.3335, 0.4208, 0, 0.7837, 0.6211, -0.5369, -0.524, 0.6612, 0, 8, 6)
+light_color = Color(1, 0.93, 0.82, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.9124, 0.0417, -0.4072, 0, 0.9948, 0.1018, 0.4093, -0.0929, 0.9077, -4.6, 2.4, 11.5)
+fov = 36.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("ground_mesh")
+surface_material_override/0 = SubResource("grass")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Gate" parent="." instance=ExtResource("2_tower")]
+
+[node name="Ball" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.15, 0.25, 9)
+physics_material_override = SubResource("ball_physics")
+linear_velocity = Vector3(0, 0, -4)
+angular_velocity = Vector3(-16, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("ball_mesh")
+surface_material_override/0 = SubResource("ball_paint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("ball_shape")
+
+[node name="Ball2" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 9)
+physics_material_override = SubResource("ball_physics")
+linear_velocity = Vector3(0, 0, -4)
+angular_velocity = Vector3(-16, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball2"]
+mesh = SubResource("ball_mesh")
+surface_material_override/0 = SubResource("ball_paint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball2"]
+shape = SubResource("ball_shape")
