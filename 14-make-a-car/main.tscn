@@ -1,0 +1,206 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tuning.gd" id="1_tuning"]
+[ext_resource type="Script" path="res://chase_camera.gd" id="2_chase"]
+[ext_resource type="PackedScene" path="res://cone.tscn" id="3_cone"]
+[ext_resource type="Script" path="res://car.gd" id="4_car"]
+[ext_resource type="PackedScene" path="res://models/race.glb" id="5_race"]
+[ext_resource type="PackedScene" path="res://models/wheel-racing.glb" id="6_wheel"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.2, 0.42, 0.78, 1)
+sky_horizon_color = Color(0.8, 0.84, 0.88, 1)
+ground_horizon_color = Color(0.8, 0.84, 0.88, 1)
+ground_bottom_color = Color(0.42, 0.5, 0.36, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 1.2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.8, 0.84, 0.88, 1)
+fog_density = 0.003
+fog_sky_affect = 0.0
+
+[sub_resource type="BoxMesh" id="grass_mesh"]
+size = Vector3(300, 0.4, 300)
+
+[sub_resource type="StandardMaterial3D" id="grass"]
+albedo_color = Color(0.37, 0.57, 0.27, 1)
+roughness = 1.0
+
+[sub_resource type="BoxShape3D" id="grass_shape"]
+size = Vector3(300, 0.4, 300)
+
+[sub_resource type="BoxMesh" id="pad_mesh"]
+size = Vector3(40, 0.01, 60)
+
+[sub_resource type="StandardMaterial3D" id="asphalt"]
+albedo_color = Color(0.26, 0.27, 0.29, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="paint"]
+albedo_color = Color(0.92, 0.92, 0.9, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="side_line"]
+size = Vector3(0.25, 0.01, 59)
+
+[sub_resource type="BoxMesh" id="end_line"]
+size = Vector3(39, 0.01, 0.25)
+
+[sub_resource type="BoxMesh" id="start_line"]
+size = Vector3(9, 0.01, 0.5)
+
+[sub_resource type="BoxShape3D" id="car_shape"]
+size = Vector3(1.2, 0.4, 2.5)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_tuning")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.8437, -0.3335, 0.4208, 0, 0.7837, 0.6211, -0.5369, -0.524, 0.6612, 0, 8, 6)
+light_color = Color(1, 0.93, 0.82, 1)
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.9455, 0.3256, 0, 0.3256, -0.9455, 0, 1.9, -5)
+fov = 60.0
+script = ExtResource("2_chase")
+
+[node name="Grass" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Grass"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.01, 0)
+mesh = SubResource("grass_mesh")
+surface_material_override/0 = SubResource("grass")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass"]
+shape = SubResource("grass_shape")
+
+[node name="Track" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.005, 0)
+mesh = SubResource("pad_mesh")
+surface_material_override/0 = SubResource("asphalt")
+
+[node name="Lines" type="Node3D" parent="."]
+
+[node name="LineLeft" type="MeshInstance3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 0, 0)
+mesh = SubResource("side_line")
+surface_material_override/0 = SubResource("paint")
+
+[node name="LineRight" type="MeshInstance3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, 0, 0)
+mesh = SubResource("side_line")
+surface_material_override/0 = SubResource("paint")
+
+[node name="LineBack" type="MeshInstance3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -29.5)
+mesh = SubResource("end_line")
+surface_material_override/0 = SubResource("paint")
+
+[node name="LineFront" type="MeshInstance3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 29.5)
+mesh = SubResource("end_line")
+surface_material_override/0 = SubResource("paint")
+
+[node name="Start" type="MeshInstance3D" parent="Lines"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+mesh = SubResource("start_line")
+surface_material_override/0 = SubResource("paint")
+
+[node name="Cones" type="Node3D" parent="."]
+
+[node name="Cone1" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -14)
+
+[node name="Cone2" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.7986, 0, 0.6018, 0, 1, 0, -0.6018, 0, 0.7986, 9, 0, -10)
+
+[node name="Cone3" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.2756, 0, 0.9613, 0, 1, 0, -0.9613, 0, 0.2756, 9, 0, -6)
+
+[node name="Cone4" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.9336, 0, 0.3584, 0, 1, 0, -0.3584, 0, 0.9336, 9, 0, -2)
+
+[node name="Cone5" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.5299, 0, 0.848, 0, 1, 0, -0.848, 0, 0.5299, 9, 0, 2)
+
+[node name="Cone6" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.9962, 0, 0.0872, 0, 1, 0, -0.0872, 0, 0.9962, 9, 0, 6)
+
+[node name="Cone7" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.7431, 0, 0.6691, 0, 1, 0, -0.6691, 0, 0.7431, 9, 0, 10)
+
+[node name="Cone8" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.1908, 0, 0.9816, 0, 1, 0, -0.9816, 0, 0.1908, 9, 0, 14)
+
+[node name="Cone9" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.8988, 0, 0.4384, 0, 1, 0, -0.4384, 0, 0.8988, -8, 0, -27)
+
+[node name="Cone10" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.454, 0, 0.891, 0, 1, 0, -0.891, 0, 0.454, 26, 0, -27)
+
+[node name="Cone11" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.9848, 0, 0.1736, 0, 1, 0, -0.1736, 0, 0.9848, -8, 0, 27)
+
+[node name="Cone12" parent="Cones" instance=ExtResource("3_cone")]
+transform = Transform3D(0.682, 0, 0.7314, 0, 1, 0, -0.7314, 0, 0.682, 26, 0, 27)
+
+[node name="Car" type="VehicleBody3D" parent="."]
+script = ExtResource("4_car")
+
+[node name="race" parent="Car" instance=ExtResource("5_race")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, 0)
+shape = SubResource("car_shape")
+
+[node name="FrontLeft" type="VehicleWheel3D" parent="Car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.41, 0.64)
+use_as_steering = true
+wheel_radius = 0.3
+wheel_friction_slip = 1.0
+suspension_stiffness = 100.0
+
+[node name="wheel-racing2" parent="Car/FrontLeft" instance=ExtResource("6_wheel")]
+
+[node name="FrontRight" type="VehicleWheel3D" parent="Car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.41, 0.64)
+use_as_steering = true
+wheel_radius = 0.3
+wheel_friction_slip = 1.0
+suspension_stiffness = 100.0
+
+[node name="wheel-racing2" parent="Car/FrontRight" instance=ExtResource("6_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="BackLeft" type="VehicleWheel3D" parent="Car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.41, -0.88)
+use_as_traction = true
+wheel_radius = 0.3
+wheel_friction_slip = 1.0
+suspension_stiffness = 100.0
+
+[node name="wheel-racing2" parent="Car/BackLeft" instance=ExtResource("6_wheel")]
+
+[node name="BackRight" type="VehicleWheel3D" parent="Car"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.41, -0.88)
+use_as_traction = true
+wheel_radius = 0.3
+wheel_friction_slip = 1.0
+suspension_stiffness = 100.0
+
+[node name="wheel-racing2" parent="Car/BackRight" instance=ExtResource("6_wheel")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)

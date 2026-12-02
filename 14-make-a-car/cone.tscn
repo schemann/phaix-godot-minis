@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/cone.glb" id="1_cone"]
+
+[sub_resource type="ConvexPolygonShape3D" id="cone_shape"]
+points = PackedVector3Array(0.238, 0, 0, 0.168, 0, 0.168, 0, 0, 0.238, -0.168, 0, 0.168, -0.238, 0, 0, -0.168, 0, -0.168, 0, 0, -0.238, 0.168, 0, -0.168, 0.06, 0.595, 0, -0.06, 0.595, 0, 0, 0.595, 0.06, 0, 0.595, -0.06)
+
+[sub_resource type="PhysicsMaterial" id="cone_physics"]
+friction = 0.8
+
+[node name="Cone" type="RigidBody3D"]
+collision_layer = 2
+collision_mask = 3
+mass = 1.5
+physics_material_override = SubResource("cone_physics")
+
+[node name="cone" parent="." instance=ExtResource("1_cone")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("cone_shape")
