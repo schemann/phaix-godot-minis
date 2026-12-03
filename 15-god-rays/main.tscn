@@ -1,0 +1,230 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tuning.gd" id="1_tuning"]
+[ext_resource type="Script" path="res://fan.gd" id="2_fan"]
+
+[sub_resource type="Environment" id="Environment_room"]
+background_mode = 1
+background_color = Color(0.72, 0.83, 0.96, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42, 0.45, 0.55, 1)
+ambient_light_energy = 0.3
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_white = 6.0
+glow_enabled = true
+glow_intensity = 0.3
+glow_bloom = 0.05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.02
+volumetric_fog_anisotropy = 0.6
+volumetric_fog_length = 16.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.62, 0.6, 0.56, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.42, 0.32, 0.24, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_crate"]
+albedo_color = Color(0.55, 0.4, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="Mat_fan"]
+albedo_color = Color(0.16, 0.17, 0.19, 1)
+roughness = 0.6
+
+[sub_resource type="BoxMesh" id="Box_Floor"]
+material = SubResource("Mat_floor")
+size = Vector3(7.2, 0.6, 8.2)
+
+[sub_resource type="BoxMesh" id="Box_Ceiling"]
+material = SubResource("Mat_wall")
+size = Vector3(7.2, 0.6, 8.2)
+
+[sub_resource type="BoxMesh" id="Box_WallBack"]
+material = SubResource("Mat_wall")
+size = Vector3(7.2, 4.2, 0.6)
+
+[sub_resource type="BoxMesh" id="Box_WallFront"]
+material = SubResource("Mat_wall")
+size = Vector3(7.2, 4.2, 0.6)
+
+[sub_resource type="BoxMesh" id="Box_WallRight"]
+material = SubResource("Mat_wall")
+size = Vector3(0.6, 4.2, 8.2)
+
+[sub_resource type="BoxMesh" id="Box_WallLeftBelow"]
+material = SubResource("Mat_wall")
+size = Vector3(0.6, 1.8, 8.2)
+
+[sub_resource type="BoxMesh" id="Box_WallLeftAbove"]
+material = SubResource("Mat_wall")
+size = Vector3(0.6, 1.1, 8.2)
+
+[sub_resource type="BoxMesh" id="Box_WallLeftBack"]
+material = SubResource("Mat_wall")
+size = Vector3(0.6, 1.3, 2.4)
+
+[sub_resource type="BoxMesh" id="Box_WallLeftFront"]
+material = SubResource("Mat_wall")
+size = Vector3(0.6, 1.3, 4.0)
+
+[sub_resource type="BoxMesh" id="Box_Crate"]
+material = SubResource("Mat_crate")
+size = Vector3(0.7, 0.7, 0.7)
+
+[sub_resource type="BoxMesh" id="Box_CrateSmall"]
+material = SubResource("Mat_crate")
+size = Vector3(0.45, 0.45, 0.45)
+
+[sub_resource type="BoxMesh" id="Box_blade_v"]
+material = SubResource("Mat_fan")
+size = Vector3(0.03, 1.24, 0.36)
+
+[sub_resource type="BoxMesh" id="Box_blade_h"]
+material = SubResource("Mat_fan")
+size = Vector3(0.03, 0.36, 1.24)
+
+[sub_resource type="CylinderMesh" id="Cyl_hub"]
+material = SubResource("Mat_fan")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.12
+
+[sub_resource type="BoxMesh" id="Box_motor"]
+material = SubResource("Mat_fan")
+size = Vector3(0.18, 0.16, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_stand"]
+material = SubResource("Mat_fan")
+size = Vector3(0.06, 0.650, 0.06)
+
+[sub_resource type="BoxMesh" id="Box_foot"]
+material = SubResource("Mat_fan")
+size = Vector3(0.24, 0.03, 0.3)
+
+[sub_resource type="ParticleProcessMaterial" id="Process_dust"]
+emission_shape = 3
+emission_box_extents = Vector3(1.8, 1.3, 1.8)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.02
+initial_velocity_max = 0.08
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dust"]
+blend_mode = 1
+disable_ambient_light = true
+billboard_mode = 3
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+
+[sub_resource type="QuadMesh" id="Quad_dust"]
+material = SubResource("Mat_dust")
+size = Vector2(0.02, 0.02)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_tuning")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_room")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.33035, 0.568764, -0.753244, 0, 0.798047, 0.602595, 0.943858, 0.199067, -0.263635, 0, 6, 0)
+light_color = Color(1, 0.93, 0.8, 1)
+light_energy = 2.0
+light_volumetric_fog_energy = 12.0
+shadow_enabled = true
+directional_shadow_mode = 0
+directional_shadow_max_distance = 20.0
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.939123, -0.0235541, 0.342773, 0, 0.997647, 0.0685546, -0.343582, -0.0643812, 0.936913, -0.4, 1.4, 2.8)
+fov = 70.0
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, -0.5)
+mesh = SubResource("Box_Floor")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.3, -0.5)
+mesh = SubResource("Box_Ceiling")
+
+[node name="WallBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4.3)
+mesh = SubResource("Box_WallBack")
+
+[node name="WallFront" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 3.3)
+mesh = SubResource("Box_WallFront")
+
+[node name="WallRight" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 1.5, -0.5)
+mesh = SubResource("Box_WallRight")
+
+[node name="WallLeftBelow" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 0.3, -0.5)
+mesh = SubResource("Box_WallLeftBelow")
+
+[node name="WallLeftAbove" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 3.05, -0.5)
+mesh = SubResource("Box_WallLeftAbove")
+
+[node name="WallLeftBack" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.85, -3.4)
+mesh = SubResource("Box_WallLeftBack")
+
+[node name="WallLeftFront" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 1.85, 1.2)
+mesh = SubResource("Box_WallLeftFront")
+
+[node name="Crate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.35, -2.6)
+mesh = SubResource("Box_Crate")
+
+[node name="CrateSmall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 0.225, -2.35)
+mesh = SubResource("Box_CrateSmall")
+
+[node name="FanStand" type="Node3D" parent="."]
+
+[node name="Foot" type="MeshInstance3D" parent="FanStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 1.2149999999999999, -1.5)
+mesh = SubResource("Box_foot")
+
+[node name="Post" type="MeshInstance3D" parent="FanStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45, 1.525, -1.5)
+mesh = SubResource("Box_stand")
+
+[node name="Motor" type="MeshInstance3D" parent="FanStand"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.39, 1.85, -1.5)
+mesh = SubResource("Box_motor")
+
+[node name="Fan" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.21, 1.85, -1.5)
+script = ExtResource("2_fan")
+
+[node name="Hub" type="MeshInstance3D" parent="Fan"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("Cyl_hub")
+
+[node name="BladeVertical" type="MeshInstance3D" parent="Fan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 0)
+mesh = SubResource("Box_blade_v")
+
+[node name="BladeHorizontal" type="MeshInstance3D" parent="Fan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03, 0, 0)
+mesh = SubResource("Box_blade_h")
+
+[node name="Dust" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 1.3, -1.0)
+amount = 2000
+lifetime = 10.0
+preprocess = 10.0
+process_material = SubResource("Process_dust")
+draw_pass_1 = SubResource("Quad_dust")
