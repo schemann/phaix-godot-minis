@@ -1,0 +1,56 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://tuning.gd" id="1_tuning"]
+[ext_resource type="Texture2D" path="res://art/far_wall_short.png" id="2_wall"]
+[ext_resource type="Texture2D" path="res://art/ground.png" id="4_ground"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="5_player"]
+[ext_resource type="Script" path="res://short/map.gd" id="6_map"]
+
+[node name="Short" type="Node2D"]
+script = ExtResource("1_tuning")
+start_x = 180.0
+
+[node name="Background" type="Node2D" parent="."]
+z_index = -2
+
+[node name="Far" type="Parallax2D" parent="Background"]
+scroll_scale = Vector2(0.2, 1)
+repeat_size = Vector2(1088, 0)
+
+[node name="Wall" type="Sprite2D" parent="Background/Far"]
+texture = ExtResource("2_wall")
+centered = true
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -1
+texture_repeat = 2
+position = Vector2(-12800, 520)
+texture = ExtResource("4_ground")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 25600, 256)
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+position = Vector2(180, 520)
+
+[node name="Camera2D" parent="Player"]
+position = Vector2(0, -200)
+zoom = Vector2(3, 3)
+
+[node name="Readout" type="CanvasLayer" parent="."]
+layer = 10
+visible = false
+
+[node name="Map" type="Control" parent="Readout"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 40.0
+offset_top = 470.0
+offset_right = 1040.0
+offset_bottom = 810.0
+script = ExtResource("6_map")
+layer_path = NodePath("../../Background/Far")
+sprite_path = NodePath("../../Background/Far/Wall")
+camera_path = NodePath("../../Player/Camera2D")
+
+[editable path="Player"]
