@@ -1,0 +1,90 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://tuning.gd" id="1_tuning"]
+[ext_resource type="Texture2D" path="res://art/room_tall.png" id="2_room"]
+[ext_resource type="PackedScene" path="res://coin.tscn" id="3_coin"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="4_player"]
+[ext_resource type="Script" path="res://coin_counter.gd" id="5_counter"]
+[ext_resource type="Script" path="res://short/readout.gd" id="6_readout"]
+
+[sub_resource type="RectangleShape2D" id="Shape_0"]
+size = Vector2(512, 64)
+
+[sub_resource type="RectangleShape2D" id="Shape_1"]
+size = Vector2(44, 768)
+
+[node name="Main" type="Node2D"]
+y_sort_enabled = true
+script = ExtResource("1_tuning")
+
+[node name="Room" type="Node2D" parent="."]
+
+[node name="Picture" type="Sprite2D" parent="Room"]
+z_index = -1
+texture = ExtResource("2_room")
+
+[node name="Walls" type="StaticBody2D" parent="Room"]
+
+[node name="Shape0" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(0, -352)
+shape = SubResource("Shape_0")
+
+[node name="Shape1" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(0, 352)
+shape = SubResource("Shape_0")
+
+[node name="Shape2" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(-234, 0)
+shape = SubResource("Shape_1")
+
+[node name="Shape3" type="CollisionShape2D" parent="Room/Walls"]
+position = Vector2(234, 0)
+shape = SubResource("Shape_1")
+
+[node name="Coins" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Coin" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-100, -100)
+
+[node name="Coin2" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(30, -110)
+
+[node name="Coin3" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(110, -90)
+
+[node name="Coin4" parent="Coins" instance=ExtResource("3_coin")]
+position = Vector2(-60, -60)
+
+[node name="Player" parent="." instance=ExtResource("4_player")]
+position = Vector2(0, 30)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(3, 3)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CoinCounter" type="Label" parent="HUD"]
+offset_left = 60.0
+offset_top = 1058.0
+offset_right = 1020.0
+offset_bottom = 1130.0
+theme_override_colors/font_color = Color(1, 0.86, 0.36, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.08, 0.1, 1)
+theme_override_constants/outline_size = 14
+theme_override_font_sizes/font_size = 52
+text = "Coins: 0"
+horizontal_alignment = 1
+script = ExtResource("5_counter")
+
+[node name="Readout" type="CanvasLayer" parent="."]
+layer = 5
+script = ExtResource("6_readout")
+
+[connection signal="collected" from="Coins/Coin" to="HUD/CoinCounter" method="add_coin"]
+
+[connection signal="collected" from="Coins/Coin2" to="HUD/CoinCounter" method="add_coin"]
+
+[connection signal="collected" from="Coins/Coin3" to="HUD/CoinCounter" method="add_coin"]
+
+[connection signal="collected" from="Coins/Coin4" to="HUD/CoinCounter" method="add_coin"]
