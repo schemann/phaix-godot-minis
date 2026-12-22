@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://rooms/stairwell_down_mesh.res" id="1_i2qdu"]
+[ext_resource type="Shape3D" path="res://rooms/stairwell_down_shape.res" id="2_xea6v"]
+
+[node name="StairwellDown" type="Node3D" unique_id=1534473406]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2059437614]
+mesh = ExtResource("1_i2qdu")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1425615709]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=305226232]
+shape = ExtResource("2_xea6v")
+
+[node name="Exit" type="Marker3D" parent="." unique_id=310301318]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, -3, 0)

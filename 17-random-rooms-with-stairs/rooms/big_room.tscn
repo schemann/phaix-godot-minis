@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://rooms/big_room_mesh.res" id="1_qdurk"]
+[ext_resource type="Shape3D" path="res://rooms/big_room_shape.res" id="2_akg2v"]
+
+[node name="BigRoom" type="Node3D" unique_id=727860630]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=431381835]
+mesh = ExtResource("1_qdurk")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=735393761]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=1248999650]
+shape = ExtResource("2_akg2v")
+
+[node name="Exit" type="Marker3D" parent="." unique_id=1649470687]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)

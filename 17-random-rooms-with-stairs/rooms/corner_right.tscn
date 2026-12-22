@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://rooms/corner_right_mesh.res" id="1_d5sl1"]
+[ext_resource type="Shape3D" path="res://rooms/corner_right_shape.res" id="2_rddq3"]
+
+[node name="CornerRight" type="Node3D" unique_id=1220274672]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=333755570]
+mesh = ExtResource("1_d5sl1")
+
+[node name="Body" type="StaticBody3D" parent="." unique_id=1881751510]
+
+[node name="Shape" type="CollisionShape3D" parent="Body" unique_id=959856854]
+shape = ExtResource("2_rddq3")
+
+[node name="Exit" type="Marker3D" parent="." unique_id=1524556893]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2.7, 0, -2.7)
