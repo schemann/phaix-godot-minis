@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://seat.tscn" id="1_seat"]
+
+[sub_resource type="StandardMaterial3D" id="cloth"]
+albedo_color = Color(0.16, 0.36, 0.42, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="cushion"]
+albedo_color = Color(0.22, 0.47, 0.53, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="base"]
+material = SubResource("cloth")
+size = Vector3(1.8, 0.2, 0.55)
+
+[sub_resource type="BoxMesh" id="cushion_box"]
+material = SubResource("cushion")
+size = Vector3(0.58, 0.11, 0.45)
+
+[sub_resource type="BoxMesh" id="back"]
+material = SubResource("cloth")
+size = Vector3(1.8, 0.55, 0.2)
+
+[sub_resource type="BoxShape3D" id="seat_box"]
+size = Vector3(1.8, 0.31, 0.55)
+
+[sub_resource type="BoxShape3D" id="back_box"]
+size = Vector3(1.8, 0.45, 0.2)
+
+[node name="Sofa" type="StaticBody3D"]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, -0.075)
+mesh = SubResource("base")
+
+[node name="Cushion1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.255, -0.025)
+mesh = SubResource("cushion_box")
+
+[node name="Cushion2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.255, -0.025)
+mesh = SubResource("cushion_box")
+
+[node name="Cushion3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.255, -0.025)
+mesh = SubResource("cushion_box")
+
+[node name="Back" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.475, -0.25)
+mesh = SubResource("back")
+
+[node name="SeatShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.075)
+shape = SubResource("seat_box")
+
+[node name="BackShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.525, -0.25)
+shape = SubResource("back_box")
+
+[node name="Seat1" parent="." instance=ExtResource("1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, 0)
+
+[node name="Seat2" parent="." instance=ExtResource("1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Seat3" parent="." instance=ExtResource("1_seat")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)

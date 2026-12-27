@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://character/Model/character-medium.glb" id="1_model"]
+[ext_resource type="AnimationLibrary" path="res://character/Animations/idle.glb" id="2_idle"]
+[ext_resource type="AnimationLibrary" path="res://character/Animations/walk.glb" id="3_walk"]
+[ext_resource type="AnimationLibrary" path="res://sit.tres" id="4_sit"]
+
+[node name="Figure" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_model")]
+transform = Transform3D(0.48, 0, 0, 0, 0.48, 0, 0, 0, 0.48, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Model")
+libraries/idle = ExtResource("2_idle")
+libraries/walk = ExtResource("3_walk")
+libraries/sit = ExtResource("4_sit")
+autoplay = &"idle/Idle"

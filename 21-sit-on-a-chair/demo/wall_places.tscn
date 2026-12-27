@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="main"]
+[ext_resource type="Script" path="res://demo/seated_player.gd" id="seated"]
+[ext_resource type="Script" path="res://demo/places.gd" id="places"]
+[ext_resource type="Script" path="res://demo/drift.gd" id="drift"]
+
+[sub_resource type="StandardMaterial3D" id="plaster"]
+albedo_color = Color(0.55, 0.57, 0.62, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="wall_mesh"]
+material = SubResource("plaster")
+size = Vector3(0.04, 1.6, 0.9)
+
+[sub_resource type="BoxShape3D" id="wall_shape"]
+size = Vector3(0.04, 1.6, 0.9)
+
+[node name="Main" instance=ExtResource("main")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_seat")]
+script = ExtResource("seated")
+start_seat = NodePath("../Chair/Seat")
+
+[node name="ThinWall" type="StaticBody3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -1.0306, 0.8, -1.1714)
+
+[node name="Mesh" type="MeshInstance3D" parent="ThinWall"]
+mesh = SubResource("wall_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="ThinWall"]
+shape = SubResource("wall_shape")
+
+[node name="Places" type="Node3D" parent="." node_paths=PackedStringArray("seat", "player")]
+script = ExtResource("places")
+seat = NodePath("../Chair/Seat")
+player = NodePath("../Player")
+
+[node name="Drift" type="Node" parent="."]
+script = ExtResource("drift")

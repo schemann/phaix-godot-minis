@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="main"]
+[ext_resource type="Script" path="res://demo/seated_player.gd" id="seated"]
+[ext_resource type="Script" path="res://demo/drift.gd" id="drift"]
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.3, 0.19, 0.11, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="stool_mesh"]
+material = SubResource("wood")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.45
+
+[sub_resource type="CylinderShape3D" id="stool_shape"]
+radius = 0.2
+height = 0.45
+
+[node name="Main" instance=ExtResource("main")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_seat")]
+script = ExtResource("seated")
+start_seat = NodePath("../Chair/Seat")
+
+[node name="StoolFront" type="StaticBody3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -1.1698, 0, -0.5856)
+
+[node name="Mesh" type="MeshInstance3D" parent="StoolFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("stool_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="StoolFront"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("stool_shape")
+
+[node name="StoolLeft" type="StaticBody3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -0.6169, 0, -1.278)
+
+[node name="Mesh" type="MeshInstance3D" parent="StoolLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("stool_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="StoolLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("stool_shape")
+
+[node name="StoolRight" type="StaticBody3D" parent="."]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -2.0095, 0, -0.3029)
+
+[node name="Mesh" type="MeshInstance3D" parent="StoolRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("stool_mesh")
+
+[node name="Shape" type="CollisionShape3D" parent="StoolRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("stool_shape")
+
+[node name="Drift" type="Node" parent="."]
+script = ExtResource("drift")

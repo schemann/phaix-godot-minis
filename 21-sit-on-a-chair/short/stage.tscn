@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://sofa.tscn" id="1_sofa"]
+[ext_resource type="Script" path="res://demo/drift.gd" id="drift"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.36, 0.5, 0.72, 1)
+sky_horizon_color = Color(0.72, 0.76, 0.82, 1)
+ground_horizon_color = Color(0.72, 0.76, 0.82, 1)
+ground_bottom_color = Color(0.4, 0.41, 0.44, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="floor"]
+albedo_color = Color(0.45, 0.34, 0.25, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="wall"]
+albedo_color = Color(0.78, 0.74, 0.66, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="rug"]
+albedo_color = Color(0.6, 0.24, 0.2, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="table"]
+albedo_color = Color(0.3, 0.19, 0.11, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+material = SubResource("floor")
+size = Vector3(8, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="rug_mesh"]
+material = SubResource("rug")
+size = Vector3(4.2, 0.005, 2.4)
+
+[sub_resource type="BoxMesh" id="back_wall_mesh"]
+material = SubResource("wall")
+size = Vector3(8.4, 3.0, 0.2)
+
+[sub_resource type="BoxMesh" id="side_wall_mesh"]
+material = SubResource("wall")
+size = Vector3(0.2, 3.0, 6)
+
+[sub_resource type="BoxShape3D" id="floor_box"]
+size = Vector3(8.4, 0.2, 6.4)
+
+[sub_resource type="BoxShape3D" id="back_wall_box"]
+size = Vector3(8.4, 3.0, 0.2)
+
+[sub_resource type="BoxShape3D" id="side_wall_box"]
+size = Vector3(0.2, 3.0, 6)
+
+[sub_resource type="BoxMesh" id="table_top"]
+material = SubResource("table")
+size = Vector3(0.9, 0.05, 0.45)
+
+[sub_resource type="BoxMesh" id="table_leg"]
+material = SubResource("table")
+size = Vector3(0.05, 0.4, 0.05)
+
+[sub_resource type="BoxShape3D" id="table_box"]
+size = Vector3(0.9, 0.45, 0.45)
+
+[node name="Stage" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.874157, -0.368577, 0.316228, 0, 0.651153, 0.758947, -0.485643, -0.663439, 0.56921, 2.5, 6, 4)
+light_energy = 0.9
+shadow_enabled = true
+
+[node name="Room" type="StaticBody3D" parent="."]
+
+[node name="Floor" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("floor_mesh")
+
+[node name="Rug" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0025, 0.5)
+mesh = SubResource("rug_mesh")
+
+[node name="BackWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.4)
+mesh = SubResource("back_wall_mesh")
+
+[node name="LeftWall" type="MeshInstance3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 1.5, 0)
+mesh = SubResource("side_wall_mesh")
+
+[node name="FloorShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("floor_box")
+
+[node name="BackWallShape" type="CollisionShape3D" parent="Room"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1.4)
+shape = SubResource("back_wall_box")
+
+[node name="Sofa" parent="." instance=ExtResource("1_sofa")]
+
+[node name="Table" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.775)
+
+[node name="Top" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.425, 0)
+mesh = SubResource("table_top")
+
+[node name="Leg1" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.2, 0.18)
+mesh = SubResource("table_leg")
+
+[node name="Leg2" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.2, 0.18)
+mesh = SubResource("table_leg")
+
+[node name="Leg3" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.41, 0.2, -0.18)
+mesh = SubResource("table_leg")
+
+[node name="Leg4" type="MeshInstance3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.41, 0.2, -0.18)
+mesh = SubResource("table_leg")
+
+[node name="Shape" type="CollisionShape3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+shape = SubResource("table_box")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.983997, -0.062172, 0.166985, 0, 0.937151, 0.348923, -0.178183, -0.34334, 0.922154, 0.85, 2.3, 4)
+keep_aspect = 0
+fov = 43.0
+current = true
+
+[node name="Drift" type="Node" parent="."]
+script = ExtResource("drift")

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://short/stage.tscn" id="1_stage"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://demo/seated_player.gd" id="3_script"]
+[ext_resource type="Script" path="res://demo/places.gd" id="4_places"]
+
+[node name="Short" type="Node3D"]
+
+[node name="Stage" parent="." instance=ExtResource("1_stage")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_seat") instance=ExtResource("2_player")]
+script = ExtResource("3_script")
+start_seat = NodePath("../Stage/Sofa/Seat2")
+
+[node name="Places" type="Node3D" parent="." node_paths=PackedStringArray("seat", "player")]
+script = ExtResource("4_places")
+seat = NodePath("../Stage/Sofa/Seat2")
+player = NodePath("../Player")

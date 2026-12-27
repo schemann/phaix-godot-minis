@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="main"]
+[ext_resource type="Script" path="res://demo/physics_player.gd" id="physics"]
+[ext_resource type="Script" path="res://demo/capsule_view.gd" id="capsule"]
+[ext_resource type="Script" path="res://demo/drift.gd" id="drift"]
+
+[node name="Main" instance=ExtResource("main")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_seat")]
+script = ExtResource("physics")
+start_seat = NodePath("../Chair/Seat")
+keep_capsule = true
+
+[node name="CapsuleView" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("capsule")
+player = NodePath("../Player")
+
+[node name="Drift" type="Node" parent="."]
+script = ExtResource("drift")

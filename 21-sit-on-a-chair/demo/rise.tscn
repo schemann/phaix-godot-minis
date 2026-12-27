@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="main"]
+[ext_resource type="Script" path="res://demo/seated_player.gd" id="seated"]
+[ext_resource type="Script" path="res://demo/capsule_view.gd" id="capsule"]
+[ext_resource type="Script" path="res://demo/drift.gd" id="drift"]
+
+[node name="Main" instance=ExtResource("main")]
+
+[node name="Player" parent="." node_paths=PackedStringArray("start_seat")]
+script = ExtResource("seated")
+start_seat = NodePath("../Sofa/Seat3")
+
+[node name="CapsuleView" type="Node3D" parent="." node_paths=PackedStringArray("player")]
+script = ExtResource("capsule")
+player = NodePath("../Player")
+only_when_on = true
+
+[node name="Drift" type="Node" parent="."]
+script = ExtResource("drift")

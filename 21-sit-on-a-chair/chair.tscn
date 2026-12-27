@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://seat.tscn" id="1_seat"]
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+albedo_color = Color(0.55, 0.33, 0.17, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="plate"]
+material = SubResource("wood")
+size = Vector3(0.56, 0.06, 0.45)
+
+[sub_resource type="BoxMesh" id="leg"]
+material = SubResource("wood")
+size = Vector3(0.05, 0.25, 0.05)
+
+[sub_resource type="BoxMesh" id="post"]
+material = SubResource("wood")
+size = Vector3(0.05, 0.56, 0.05)
+
+[sub_resource type="BoxMesh" id="backrest"]
+material = SubResource("wood")
+size = Vector3(0.56, 0.24, 0.05)
+
+[sub_resource type="BoxShape3D" id="seat_box"]
+size = Vector3(0.56, 0.31, 0.45)
+
+[sub_resource type="BoxShape3D" id="back_box"]
+size = Vector3(0.56, 0.56, 0.06)
+
+[node name="Chair" type="StaticBody3D"]
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.28, -0.025)
+mesh = SubResource("plate")
+
+[node name="LegFrontLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245, 0.125, 0.17)
+mesh = SubResource("leg")
+
+[node name="LegFrontRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245, 0.125, 0.17)
+mesh = SubResource("leg")
+
+[node name="LegBackLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.245, 0.125, -0.22)
+mesh = SubResource("leg")
+
+[node name="LegBackRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.245, 0.125, -0.22)
+mesh = SubResource("leg")
+
+[node name="PostLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.255, 0.59, -0.17)
+mesh = SubResource("post")
+
+[node name="PostRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.255, 0.59, -0.17)
+mesh = SubResource("post")
+
+[node name="Backrest" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, -0.17)
+mesh = SubResource("backrest")
+
+[node name="SeatShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.155, -0.025)
+shape = SubResource("seat_box")
+
+[node name="BackShape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, -0.17)
+shape = SubResource("back_box")
+
+[node name="Seat" parent="." instance=ExtResource("1_seat")]
