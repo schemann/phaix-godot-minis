@@ -1,0 +1,45 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://art/spikes.png" id="1_sheet"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_down"]
+atlas = ExtResource("1_sheet")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tips"]
+atlas = ExtResource("1_sheet")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_half"]
+atlas = ExtResource("1_sheet")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_out"]
+atlas = ExtResource("1_sheet")
+region = Rect2(384, 0, 128, 128)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 14.0,
+"texture": SubResource("AtlasTexture_down")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tips")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_half")
+}, {
+"duration": 6.0,
+"texture": SubResource("AtlasTexture_out")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_half")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tips")
+}],
+"loop": true,
+"name": &"default",
+"speed": 10.0
+}]

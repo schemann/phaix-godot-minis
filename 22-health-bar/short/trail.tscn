@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://art/room_tall.png" id="1_room"]
+[ext_resource type="PackedScene" path="res://spikes.tscn" id="2_spikes"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://short/trail_bar.gd" id="4_trail"]
+[ext_resource type="PackedScene" path="res://health_bar.tscn" id="5_bar"]
+[ext_resource type="PackedScene" path="res://flask.tscn" id="6_flask"]
+[ext_resource type="Script" path="res://health.gd" id="7_health"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_top"]
+size = Vector2(512, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_side"]
+size = Vector2(44, 768)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
+bg_color = Color(0.13, 0.12, 0.17, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trail"]
+bg_color = Color(1, 0.86, 0.6, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.05, 0.05, 0.07, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_clear"]
+
+[node name="Short" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Floor" type="Sprite2D" parent="."]
+z_index = -2
+texture = ExtResource("1_room")
+
+[node name="Walls" type="StaticBody2D" parent="."]
+
+[node name="Top" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, -352)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Bottom" type="CollisionShape2D" parent="Walls"]
+position = Vector2(0, 352)
+shape = SubResource("RectangleShape2D_top")
+
+[node name="Left" type="CollisionShape2D" parent="Walls"]
+position = Vector2(-234, 0)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Right" type="CollisionShape2D" parent="Walls"]
+position = Vector2(234, 0)
+shape = SubResource("RectangleShape2D_side")
+
+[node name="Spikes" parent="." instance=ExtResource("2_spikes")]
+
+[node name="Spikes2" parent="." instance=ExtResource("2_spikes")]
+position = Vector2(96, 0)
+
+[node name="AnimatedSprite2D" parent="Spikes2" index="0"]
+frame_progress = 0.21428572
+
+[node name="Flask" parent="." instance=ExtResource("6_flask")]
+position = Vector2(112, 96)
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+position = Vector2(0, 160)
+
+[node name="Health" type="Node" parent="Player"]
+script = ExtResource("7_health")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -48)
+zoom = Vector2(3, 3)
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="TrailBar" type="ProgressBar" parent="HUD" node_paths=PackedStringArray("source")]
+offset_left = 140.0
+offset_top = 600.0
+offset_right = 340.0
+offset_bottom = 620.0
+scale = Vector2(4, 4)
+theme_override_styles/background = SubResource("StyleBoxFlat_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_trail")
+show_percentage = false
+script = ExtResource("4_trail")
+source = NodePath("../../Player/Health")
+
+[node name="HealthBar" parent="HUD/TrailBar" node_paths=PackedStringArray("source") instance=ExtResource("5_bar")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/background = SubResource("StyleBoxEmpty_clear")
+source = NodePath("../../../Player/Health")
+
+[editable path="Spikes2"]

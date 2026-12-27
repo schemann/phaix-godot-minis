@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://goblin.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://goblin_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://knight_sprite.gd" id="3_anim"]
+[ext_resource type="Script" path="res://health.gd" id="4_health"]
+[ext_resource type="PackedScene" path="res://health_bar.tscn" id="5_bar"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feet"]
+size = Vector2(48, 24)
+
+[node name="Goblin" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_script")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -32)
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+script = ExtResource("3_anim")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_feet")
+
+[node name="HealthBar" parent="." node_paths=PackedStringArray("source") instance=ExtResource("5_bar")]
+offset_left = -24.0
+offset_top = -60.0
+offset_right = 24.0
+offset_bottom = -52.0
+source = NodePath("../Health")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("4_health")
+max_health = 75

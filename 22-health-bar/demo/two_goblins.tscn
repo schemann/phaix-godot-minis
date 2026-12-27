@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="PackedScene" path="res://goblin.tscn" id="2_goblin"]
+
+[node name="Main" instance=ExtResource("1_main")]
+
+[node name="Goblin2" parent="." instance=ExtResource("2_goblin")]
+position = Vector2(64, -64)
+distance = 200.0
