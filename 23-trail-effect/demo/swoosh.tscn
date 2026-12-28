@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/sword.tscn" id="1_base"]
+
+[node name="Main" instance=ExtResource("1_base")]
+
+[node name="Trail3D" parent="Sword" index="6"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 1.37, 0)
+width = 2.0
+mesh_alignment = 0
+min_section_length = 0.05

@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://short/swoosh.tscn" id="1_swoosh"]
+
+[node name="Short" instance=ExtResource("1_swoosh")]
+
+[node name="Trail3D" parent="Sword" index="6"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
+width = 0.5
+mesh_alignment = 1

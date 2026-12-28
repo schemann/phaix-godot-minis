@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_base"]
+
+[sub_resource type="Curve3D" id="Curve3D_low"]
+_data = {
+"points": PackedVector3Array(0, -0.0552, 0, 0, 0.0552, 0, 1.4, 0.55, 0.5, 1.6569, 0, 0, -1.6569, 0, 0, -1.6, 0.65, 0.5, 0, 0.0552, 0, 0, -0.0552, 0, -4.6, 0.55, 0.5, -1.6569, 0, 0, 1.6569, 0, 0, -1.6, 0.45, 0.5, 0, -0.0552, 0, 0, 0.0552, 0, 1.4, 0.55, 0.5),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+
+[sub_resource type="SphereMesh" id="Mesh_small"]
+radius = 0.4
+height = 0.8
+
+[sub_resource type="Animation" id="Animation_swing"]
+resource_name = "swing"
+length = 2.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sword:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.9, 1.25, 2.05),
+"transitions": PackedFloat32Array(0.6, -1.3, 1, -2, 1),
+"update": 0,
+"values": [Vector3(0, 0, -0.0872664), Vector3(0, 0, -0.3490658), Vector3(0, 0, 2.6179939), Vector3(0, 0, 2.6179939), Vector3(0, 0, -0.0872664)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sword/Trail3D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.35, 0.95),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_thumb"]
+_data = {
+&"swing": SubResource("Animation_swing")
+}
+
+[node name="Main" instance=ExtResource("1_base")]
+
+[node name="Camera3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 4.67, 8.93)
+
+[node name="Path3D" parent="." index="3"]
+curve = SubResource("Curve3D_low")
+
+[node name="PathFollow3D" parent="Path3D" index="0"]
+progress = 9.45
+
+[node name="Ball" parent="Path3D/PathFollow3D" index="0"]
+mesh = SubResource("Mesh_small")
+
+[node name="Sword" parent="." index="4"]
+transform = Transform3D(0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 0, 0, 1, 4.14, 2.4, 0)
+
+[node name="AnimationPlayer" parent="." index="5"]
+libraries = {
+&"": SubResource("AnimationLibrary_thumb")
+}

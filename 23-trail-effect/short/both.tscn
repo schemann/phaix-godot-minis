@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_base"]
+
+[sub_resource type="Curve3D" id="Curve3D_small_loop"]
+_data = {
+"points": PackedVector3Array(0.2308, -0.2795, -0.0097, -0.2308, 0.2795, 0.0097, -2.4256, 2.529, -1.723, -0.0158, 0.1993, -0.3742, 0.0158, -0.1993, 0.3742, -2.8261, 2.6775, -1.012, -0.2308, 0.2795, 0.0097, 0.2308, -0.2795, -0.0097, -2.3671, 1.791, -0.337, 0.0158, -0.1993, 0.3742, -0.0158, 0.1993, -0.3742, -1.9711, 1.6425, -1.048, 0.2308, -0.2795, -0.0097, -0.2308, 0.2795, 0.0097, -2.4256, 2.529, -1.723),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="Main" instance=ExtResource("1_base")]
+
+[node name="Camera3D" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 0.9961947, 0.0871557, 0, -0.0871557, 0.9961947, 0, 4.6, 13.4)
+fov = 35.0
+
+[node name="Path3D" parent="." index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8975, 2.04, 1.03)
+curve = SubResource("Curve3D_small_loop")
+
+[node name="PathFollow3D" parent="Path3D" index="0"]
+speed = 3.2
+
+[node name="Sword" parent="." index="4"]
+transform = Transform3D(0.81915206, 0.57357645, 0, -0.57357645, 0.81915206, 0, 0, 0, 1, 0.45, 1.6, 0)

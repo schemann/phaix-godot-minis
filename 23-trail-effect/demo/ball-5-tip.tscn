@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/ball.tscn" id="1_base"]
+
+[sub_resource type="Curve" id="Curve_tip"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="Main" instance=ExtResource("1_base")]
+
+[node name="Trail3D" parent="Path3D/PathFollow3D/Ball" index="0"]
+lifetime = 0.6
+width = 0.75
+width_curve = SubResource("Curve_tip")
+color_gradient = null
+material_mode = 0
+min_section_length = 0.2

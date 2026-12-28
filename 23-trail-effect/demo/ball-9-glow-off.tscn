@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://demo/ball.tscn" id="1_base"]
+
+[sub_resource type="Environment" id="Env_no_glow"]
+background_mode = 1
+background_color = Color(0.018, 0.022, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.4, 0.55, 1)
+ambient_light_energy = 0.7
+glow_enabled = false
+
+[node name="Main" instance=ExtResource("1_base")]
+
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("Env_no_glow")
