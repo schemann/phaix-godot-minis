@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="main"]
+[ext_resource type="Script" path="res://demo/step2.gd" id="white"]
+[ext_resource type="Shader" path="res://demo/start_slug_shader.tres" id="slug"]
+
+[sub_resource type="ShaderMaterial" id="slug_material"]
+shader = ExtResource("slug")
+shader_parameter/flash = 0.0
+
+[node name="Main" instance=ExtResource("main")]
+script = ExtResource("white")
+
+[node name="Slug" parent="."]
+material = SubResource("slug_material")

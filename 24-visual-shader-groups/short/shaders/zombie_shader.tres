@@ -1,0 +1,48 @@
+[gd_resource type="VisualShader" format=3 uid="uid://dsloutbu8jkk"]
+
+[ext_resource type="VisualShaderGroup" uid="uid://bqo8o6air305" path="res://flash_group.tres" id="1_lsk7c"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_uonxl"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_usd8e"]
+parameter_name = "flash"
+hint = 1
+
+[sub_resource type="VisualShaderNodeGroup" id="VisualShaderNodeGroup_qerum"]
+default_input_values = [0, Vector4(0, 0, 0, 0), 1, 0.0]
+group = ExtResource("1_lsk7c")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_vyxsw"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_st2tq"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_wyj6a"]
+size = Vector2(620, 320)
+expression = "moved = vec2(v.x + 6.0 * sin(t * 3.0), v.y);"
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(900, 40)
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_vyxsw")
+nodes/vertex/2/position = Vector2(-160, 0)
+nodes/vertex/3/node = SubResource("VisualShaderNodeInput_st2tq")
+nodes/vertex/3/position = Vector2(-160, 140)
+nodes/vertex/4/node = SubResource("VisualShaderNodeExpression_wyj6a")
+nodes/vertex/4/position = Vector2(160, 20)
+nodes/vertex/4/size = Vector2(620, 320)
+nodes/vertex/4/input_ports = "0,3,v;1,0,t;"
+nodes/vertex/4/output_ports = "0,3,moved;"
+nodes/vertex/4/expression = "moved = vec2(v.x + 6.0 * sin(t * 3.0), v.y);"
+nodes/vertex/connections = PackedInt32Array(2, 0, 4, 0, 3, 0, 4, 1, 4, 0, 0, 0)
+nodes/fragment/0/position = Vector2(540, 100)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_uonxl")
+nodes/fragment/2/position = Vector2(-160, 0)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_usd8e")
+nodes/fragment/4/position = Vector2(-160, 260)
+nodes/fragment/6/node = SubResource("VisualShaderNodeGroup_qerum")
+nodes/fragment/6/position = Vector2(240, 100)
+nodes/fragment/connections = PackedInt32Array(2, 0, 6, 0, 4, 0, 6, 1, 6, 0, 0, 0)

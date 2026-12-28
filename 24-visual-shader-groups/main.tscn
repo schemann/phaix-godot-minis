@@ -1,0 +1,65 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://arrows.gd" id="1_arrows"]
+[ext_resource type="Texture2D" path="res://art/floor_1.png" id="2_floor"]
+[ext_resource type="SpriteFrames" path="res://knight_frames.tres" id="3_knight"]
+[ext_resource type="Script" path="res://knight_sprite.gd" id="4_anim"]
+[ext_resource type="SpriteFrames" path="res://slug_frames.tres" id="5_slug"]
+[ext_resource type="Shader" path="res://knight_shader.tres" id="6_kshader"]
+[ext_resource type="Shader" path="res://slug_shader.tres" id="7_sshader"]
+[ext_resource type="Script" path="res://hit_flash.gd" id="8_flash"]
+[ext_resource type="Texture2D" path="res://art/arrow.png" id="9_arrow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_knight"]
+shader = ExtResource("6_kshader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_slug"]
+shader = ExtResource("7_sshader")
+shader_parameter/flash = 0.0
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_arrows")
+
+[node name="Ground" type="Sprite2D" parent="."]
+texture_repeat = 2
+position = Vector2(640, 640)
+scale = Vector2(4, 4)
+texture = ExtResource("2_floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 64)
+
+[node name="Knight" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_knight")
+position = Vector2(420, 336)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("3_knight")
+animation = &"idle"
+autoplay = "idle"
+script = ExtResource("4_anim")
+
+[node name="HitFlash" type="Node" parent="Knight"]
+script = ExtResource("8_flash")
+
+[node name="Slug" type="AnimatedSprite2D" parent="."]
+material = SubResource("ShaderMaterial_slug")
+position = Vector2(860, 376)
+scale = Vector2(4, 4)
+sprite_frames = ExtResource("5_slug")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Slug"]
+script = ExtResource("8_flash")
+
+[node name="ArrowLeft" type="Sprite2D" parent="."]
+position = Vector2(140, 400)
+rotation = 1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("9_arrow")
+
+[node name="ArrowRight" type="Sprite2D" parent="."]
+position = Vector2(1124, 400)
+rotation = -1.5707964
+scale = Vector2(4, 4)
+texture = ExtResource("9_arrow")

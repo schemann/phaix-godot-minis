@@ -1,0 +1,48 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c31sew1sgf4qn"]
+
+[ext_resource type="VisualShaderGroup" uid="uid://bqo8o6air305" path="res://flash_group.tres" id="1_m5wd3"]
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ammii"]
+input_name = "color"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_uou1r"]
+parameter_name = "flash"
+hint = 1
+
+[sub_resource type="VisualShaderNodeGroup" id="VisualShaderNodeGroup_dypxm"]
+default_input_values = [0, Vector4(0, 0, 0, 0), 1, 0.0]
+group = ExtResource("1_m5wd3")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_7lirx"]
+input_name = "vertex"
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ixm64"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeExpression" id="VisualShaderNodeExpression_ie412"]
+size = Vector2(620, 320)
+expression = "moved = vec2(v.x, v.y + 5.0 * sin(t * 2.5));"
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/vertex/0/position = Vector2(900, 40)
+nodes/vertex/2/node = SubResource("VisualShaderNodeInput_7lirx")
+nodes/vertex/2/position = Vector2(-160, 0)
+nodes/vertex/3/node = SubResource("VisualShaderNodeInput_ixm64")
+nodes/vertex/3/position = Vector2(-160, 140)
+nodes/vertex/4/node = SubResource("VisualShaderNodeExpression_ie412")
+nodes/vertex/4/position = Vector2(160, 20)
+nodes/vertex/4/size = Vector2(620, 320)
+nodes/vertex/4/input_ports = "0,3,v;1,0,t;"
+nodes/vertex/4/output_ports = "0,3,moved;"
+nodes/vertex/4/expression = "moved = vec2(v.x, v.y + 5.0 * sin(t * 2.5));"
+nodes/vertex/connections = PackedInt32Array(2, 0, 4, 0, 3, 0, 4, 1, 4, 0, 0, 0)
+nodes/fragment/0/position = Vector2(540, 100)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_ammii")
+nodes/fragment/2/position = Vector2(-160, 0)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_uou1r")
+nodes/fragment/4/position = Vector2(-160, 260)
+nodes/fragment/6/node = SubResource("VisualShaderNodeGroup_dypxm")
+nodes/fragment/6/position = Vector2(240, 100)
+nodes/fragment/connections = PackedInt32Array(2, 0, 6, 0, 4, 0, 6, 1, 6, 0, 0, 0)

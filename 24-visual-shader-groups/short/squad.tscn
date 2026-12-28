@@ -1,0 +1,354 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://short/squad.gd" id="squad"]
+[ext_resource type="Script" path="res://hit_flash.gd" id="flash"]
+[ext_resource type="Texture2D" path="res://art/floor_1.png" id="floor"]
+[ext_resource type="Texture2D" path="res://art/arrow.png" id="arrow"]
+[ext_resource type="SpriteFrames" path="res://knight_frames.tres" id="knight_frames"]
+[ext_resource type="Shader" path="res://short/shaders/knight_shader.tres" id="knight_shader"]
+[ext_resource type="SpriteFrames" path="res://slug_frames.tres" id="slug_frames"]
+[ext_resource type="Shader" path="res://slug_shader.tres" id="slug_shader"]
+[ext_resource type="Texture2D" path="res://short/art/wizard.png" id="wizard_sheet"]
+[ext_resource type="Shader" path="res://short/shaders/wizard_shader.tres" id="wizard_shader"]
+[ext_resource type="Texture2D" path="res://short/art/elf.png" id="elf_sheet"]
+[ext_resource type="Shader" path="res://short/shaders/elf_shader.tres" id="elf_shader"]
+[ext_resource type="Texture2D" path="res://short/art/lizard.png" id="lizard_sheet"]
+[ext_resource type="Shader" path="res://short/shaders/lizard_shader.tres" id="lizard_shader"]
+[ext_resource type="Texture2D" path="res://short/art/zombie.png" id="zombie_sheet"]
+[ext_resource type="Shader" path="res://short/shaders/zombie_shader.tres" id="zombie_shader"]
+
+[sub_resource type="ShaderMaterial" id="knight_material"]
+shader = ExtResource("knight_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="ShaderMaterial" id="slug_material"]
+shader = ExtResource("slug_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="AtlasTexture" id="wizard_0"]
+atlas = ExtResource("wizard_sheet")
+region = Rect2(0, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="wizard_1"]
+atlas = ExtResource("wizard_sheet")
+region = Rect2(64, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="wizard_2"]
+atlas = ExtResource("wizard_sheet")
+region = Rect2(128, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="wizard_3"]
+atlas = ExtResource("wizard_sheet")
+region = Rect2(192, 0, 64, 88)
+
+[sub_resource type="SpriteFrames" id="wizard_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("wizard_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("wizard_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("wizard_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("wizard_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="wizard_material"]
+shader = ExtResource("wizard_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="AtlasTexture" id="elf_0"]
+atlas = ExtResource("elf_sheet")
+region = Rect2(0, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="elf_1"]
+atlas = ExtResource("elf_sheet")
+region = Rect2(64, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="elf_2"]
+atlas = ExtResource("elf_sheet")
+region = Rect2(128, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="elf_3"]
+atlas = ExtResource("elf_sheet")
+region = Rect2(192, 0, 64, 88)
+
+[sub_resource type="SpriteFrames" id="elf_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("elf_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("elf_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("elf_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("elf_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="elf_material"]
+shader = ExtResource("elf_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="AtlasTexture" id="lizard_0"]
+atlas = ExtResource("lizard_sheet")
+region = Rect2(0, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="lizard_1"]
+atlas = ExtResource("lizard_sheet")
+region = Rect2(64, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="lizard_2"]
+atlas = ExtResource("lizard_sheet")
+region = Rect2(128, 0, 64, 88)
+
+[sub_resource type="AtlasTexture" id="lizard_3"]
+atlas = ExtResource("lizard_sheet")
+region = Rect2(192, 0, 64, 88)
+
+[sub_resource type="SpriteFrames" id="lizard_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("lizard_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("lizard_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("lizard_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("lizard_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="lizard_material"]
+shader = ExtResource("lizard_shader")
+shader_parameter/flash = 0.0
+
+[sub_resource type="AtlasTexture" id="zombie_0"]
+atlas = ExtResource("zombie_sheet")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="zombie_1"]
+atlas = ExtResource("zombie_sheet")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="zombie_2"]
+atlas = ExtResource("zombie_sheet")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="zombie_3"]
+atlas = ExtResource("zombie_sheet")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="zombie_frames"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("zombie_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("zombie_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("zombie_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("zombie_3")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="ShaderMaterial" id="zombie_material"]
+shader = ExtResource("zombie_shader")
+shader_parameter/flash = 0.0
+
+[node name="Short" type="Node2D"]
+script = ExtResource("squad")
+
+[node name="GroupName" type="Label" parent="."]
+offset_left = 250.0
+offset_top = 535.0
+offset_right = 640.0
+offset_bottom = 601.0
+theme_override_colors/font_color = Color(0.85, 0.84, 0.88, 1)
+theme_override_font_sizes/font_size = 40
+text = "flash_group.tres"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Swatch" type="ColorRect" parent="."]
+offset_left = 668.0
+offset_top = 543.0
+offset_right = 828.0
+offset_bottom = 593.0
+
+[node name="Ledge00" type="Sprite2D" parent="."]
+position = Vector2(400, 900)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Ledge01" type="Sprite2D" parent="."]
+position = Vector2(680, 900)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Ledge10" type="Sprite2D" parent="."]
+position = Vector2(400, 1210)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Ledge11" type="Sprite2D" parent="."]
+position = Vector2(680, 1210)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Ledge20" type="Sprite2D" parent="."]
+position = Vector2(400, 1520)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Ledge21" type="Sprite2D" parent="."]
+position = Vector2(680, 1520)
+scale = Vector2(3, 3)
+texture = ExtResource("floor")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 12)
+
+[node name="Squad" type="Node2D" parent="."]
+
+[node name="Knight" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("knight_material")
+position = Vector2(400, 750)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("knight_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Knight"]
+script = ExtResource("flash")
+
+[node name="Slug" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("slug_material")
+position = Vector2(680, 780)
+scale = Vector2(3, 3)
+sprite_frames = ExtResource("slug_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Slug"]
+script = ExtResource("flash")
+
+[node name="Wizard" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("wizard_material")
+position = Vector2(400, 1060)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("wizard_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Wizard"]
+script = ExtResource("flash")
+
+[node name="Elf" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("elf_material")
+position = Vector2(680, 1060)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("elf_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Elf"]
+script = ExtResource("flash")
+
+[node name="Lizard" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("lizard_material")
+position = Vector2(400, 1370)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("lizard_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Lizard"]
+script = ExtResource("flash")
+
+[node name="Zombie" type="AnimatedSprite2D" parent="Squad"]
+material = SubResource("zombie_material")
+position = Vector2(680, 1406)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("zombie_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="HitFlash" type="Node" parent="Squad/Zombie"]
+script = ExtResource("flash")
+
+[node name="Arrows" type="Node2D" parent="."]
+
+[node name="KnightArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(190, 790)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")
+
+[node name="SlugArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(890, 790)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")
+
+[node name="WizardArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(190, 1100)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")
+
+[node name="ElfArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(890, 1100)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")
+
+[node name="LizardArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(190, 1410)
+rotation = 1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")
+
+[node name="ZombieArrow" type="Sprite2D" parent="Arrows"]
+position = Vector2(890, 1410)
+rotation = -1.5707964
+scale = Vector2(3, 3)
+texture = ExtResource("arrow")

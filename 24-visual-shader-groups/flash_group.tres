@@ -1,0 +1,32 @@
+[gd_resource type="VisualShaderGroup" format=3 uid="uid://bqo8o6air305"]
+
+[sub_resource type="VisualShaderNodeGroupInput" id="VisualShaderNodeGroupInput_3ra4a"]
+
+[sub_resource type="VisualShaderNodeGroupOutput" id="VisualShaderNodeGroupOutput_ok51h"]
+default_input_values = [0, Vector4(0, 0, 0, 0)]
+
+[sub_resource type="VisualShaderNodeColorConstant" id="VisualShaderNodeColorConstant_2632v"]
+constant = Color(1, 0.18039216, 0.18039216, 1)
+
+[sub_resource type="VisualShaderNodeMix" id="VisualShaderNodeMix_nftuw"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(1, 1, 1, 1), 2, 0.5]
+op_type = 6
+
+[resource]
+group_name = "Flash"
+input_port_count = 2
+output_port_count = 1
+input_port_0/name = "color"
+input_port_0/type = 5
+input_port_1/name = "amount"
+output_port_0/name = "mix"
+output_port_0/type = 5
+nodes/0/node = SubResource("VisualShaderNodeGroupInput_3ra4a")
+nodes/0/position = Vector2(0, 20)
+nodes/1/node = SubResource("VisualShaderNodeGroupOutput_ok51h")
+nodes/1/position = Vector2(1000, 20)
+nodes/2/node = SubResource("VisualShaderNodeColorConstant_2632v")
+nodes/2/position = Vector2(300, 190)
+nodes/3/node = SubResource("VisualShaderNodeMix_nftuw")
+nodes/3/position = Vector2(700, 0)
+nodes/connections = PackedInt32Array(2, 0, 3, 1, 0, 0, 3, 0, 0, 1, 3, 2, 3, 0, 1, 0)
