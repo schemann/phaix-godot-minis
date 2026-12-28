@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://demo/plain_thrower.gd" id="2_thrower"]
+
+[node name="Main" instance=ExtResource("1_main")]
+
+[node name="Footprint" parent="."]
+visible = false
+
+[node name="Footprint2" parent="."]
+visible = false
+
+[node name="Footprint3" parent="."]
+visible = false
+
+[node name="Footprint4" parent="."]
+visible = false
+
+[node name="Footprint5" parent="."]
+visible = false
+
+[node name="Thrower" parent="."]
+script = ExtResource("2_thrower")

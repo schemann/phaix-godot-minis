@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="Texture2D" path="res://textures/footprint.png" id="2_print"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_print"]
+transparency = 1
+albedo_texture = ExtResource("2_print")
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_print"]
+material = SubResource("StandardMaterial3D_print")
+size = Vector2(0.6, 1.15)
+
+[node name="Main" instance=ExtResource("1_main")]
+
+[node name="Footprint3" parent="."]
+visible = false
+
+[node name="FlatPrint" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9986295, 0, -0.05233596, 0, 1, 0, 0.05233596, 0, 0.9986295, -1.3, 0.005, -0.3)
+mesh = SubResource("PlaneMesh_print")

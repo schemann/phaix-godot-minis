@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://textures/footprint_white.png" id="1_7m68u"]
+
+[node name="BootPrint" type="Decal" unique_id=807640657]
+size = Vector3(0.42, 0.4, 0.74)
+texture_albedo = ExtResource("1_7m68u")
+normal_fade = 0.5
+upper_fade = 0.0
+lower_fade = 0.0
+cull_mask = 1048573
